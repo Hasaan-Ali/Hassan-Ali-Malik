@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.env
+.env.local
+.env.*.local
+.DS_Store
+npm-debug.log
+yarn-error.log
+coverage/
+*.sqlite
+.prisma/client
+.prisma/migrations
+.vscode/
+.idea/
+*.log
+tsconfig.tsbuildinfo

@@ -1,0 +1,53 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
+  chatMessages ChatMessage[]
+  subscriptions Subscription[]
+  monthlyUsages MonthlyUsage[]
+}
+
+model ChatMessage {
+  id         String   @id @default(uuid())
+  userId     String
+  user       User     @relation(fields: [userId], references: [id])
+  question   String
+  answer     String
+  tokensUsed Int
+  createdAt  DateTime @default(now())
+}
+
+model MonthlyUsage {
+  id       String   @id @default(uuid())
+  userId   String
+  user     User     @relation(fields: [userId], references: [id])
+  month    Int
+  year     Int
+  freeUsed Int      @default(0)
+  @@unique([userId, month, year], name: "userId_month_year")
+}
+
+model Subscription {
+  id            String   @id @default(uuid())
+  userId        String
+  user          User     @relation(fields: [userId], references: [id])
+  tier          String
+  maxMessages   Int?
+  priceCents    Int
+  billingCycle  String
+  startDate     DateTime
+  endDate       DateTime
+  renewalDate   DateTime?
+  autoRenew     Boolean  @default(false)
+  active        Boolean  @default(true)
+  remaining     Int?
+  createdAt     DateTime @default(now())
+}
